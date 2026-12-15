@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2021
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pesticideagrochemicalplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2021")
+  (:iri-base "https://itonami.cloud/ns/pesticide-agrochemical-plant-operations#")
+
+  (class :pesticide-agrochemical-plant-operations/FormulationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/batchId)
+    (:required [:pesticide-agrochemical-plant-operations/batchId :pesticide-agrochemical-plant-operations/productType :pesticide-agrochemical-plant-operations/activeIngredientConcentration :pesticide-agrochemical-plant-operations/totalWeightKg :pesticide-agrochemical-plant-operations/productionDate :pesticide-agrochemical-plant-operations/isApproved])
+    (:invariant "The advisor must never directly mutate plant state; all recommendations are routed through the Governor for approval before execution.")
+    (:meaning "Autonomous LLM advisor that recommends formulation parameters, equipment scheduling, and safety interventions based on plant-operations tele"))
+
+  (class :pesticide-agrochemical-plant-operations/MixingEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/equipmentId)
+    (:required [:pesticide-agrochemical-plant-operations/equipmentId :pesticide-agrochemical-plant-operations/equipmentType :pesticide-agrochemical-plant-operations/capacityLiters :pesticide-agrochemical-plant-operations/lastCalibrationDate :pesticide-agrochemical-plant-operations/isOperational :pesticide-agrochemical-plant-operations/maintenanceIntervalDays :pesticide-agrochemical-plant-operations/batchId])
+    (:invariant "Every governance decision must be recorded as an immutable AuditLedgerEntry; no action may bypass Governor approval.")
+    (:meaning "Independent governance layer (langgraph-clj StateGraph) that validates, approves, or rejects advisor recommendations and operator actions ag"))
+
+  (class :pesticide-agrochemical-plant-operations/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/concernId)
+    (:required [:pesticide-agrochemical-plant-operations/concernId :pesticide-agrochemical-plant-operations/severityLevel :pesticide-agrochemical-plant-operations/concernCategory :pesticide-agrochemical-plant-operations/raisedAt :pesticide-agrochemical-plant-operations/isResolved :pesticide-agrochemical-plant-operations/resolvedAt :pesticide-agrochemical-plant-operations/batchId])
+    (:invariant "Entries are immutable once written; no entry may be modified or deleted, ensuring full audit trail integrity.")
+    (:meaning "Tamper-evident, append-only ledger that records all plant-operations events, governance verdicts, and operator actions for regulatory tracea"))
+
+  (class :pesticide-agrochemical-plant-operations/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/shipmentId)
+    (:required [:pesticide-agrochemical-plant-operations/shipmentId :pesticide-agrochemical-plant-operations/destinationRegion :pesticide-agrochemical-plant-operations/estimatedWeightKg :pesticide-agrochemical-plant-operations/dispatchDate :pesticide-agrochemical-plant-operations/isDispatched :pesticide-agrochemical-plant-operations/carrierName :pesticide-agrochemical-plant-operations/batchId])
+    (:invariant "A batch cannot transition to 'approved' status unless all associated safety concerns are resolved and all required equipment calibrations ar")
+    (:meaning "State machine governing the lifecycle of a formulation batch from raw-material intake through mixing, quality verification, and packaging re"))
+
+  (class :pesticide-agrochemical-plant-operations/PackagingLineSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/scheduleId)
+    (:required [:pesticide-agrochemical-plant-operations/scheduleId :pesticide-agrochemical-plant-operations/lineIdentifier :pesticide-agrochemical-plant-operations/scheduledMaintenanceDate :pesticide-agrochemical-plant-operations/throughputUnitsPerHour :pesticide-agrochemical-plant-operations/isMaintenanceDue :pesticide-agrochemical-plant-operations/lastOperationalDate :pesticide-agrochemical-plant-operations/equipmentId])
+    (:invariant "Critical-severity concerns must be escalated to the Governor within 15 minutes of raising; high-severity concerns within 60 minutes.")
+    (:meaning "Escalation protocol that routes safety concerns to the appropriate governance authority based on severity level and safety dimension."))
+
+  (class :pesticide-agrochemical-plant-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:pesticide-agrochemical-plant-operations/DomainGovernedArtifact])
+    (:primary-key :pesticide-agrochemical-plant-operations/entryId)
+    (:required [:pesticide-agrochemical-plant-operations/entryId :pesticide-agrochemical-plant-operations/actionType :pesticide-agrochemical-plant-operations/actorIdentity :pesticide-agrochemical-plant-operations/recordedAt :pesticide-agrochemical-plant-operations/isImmutable :pesticide-agrochemical-plant-operations/governanceVerdict :pesticide-agrochemical-plant-operations/concernId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit record capturing governance decisions, operator actions, and automated advisor recommendations."))
+
+  (relation :pesticide-agrochemical-plant-operations/batchUsesEquipment
+    (:from :pesticide-agrochemical-plant-operations/FormulationBatch)
+    (:to :pesticide-agrochemical-plant-operations/MixingEquipment)
+    (:foreign-key :pesticide-agrochemical-plant-operations/batchId))
+
+  (relation :pesticide-agrochemical-plant-operations/batchTriggersSafetyConcern
+    (:from :pesticide-agrochemical-plant-operations/FormulationBatch)
+    (:to :pesticide-agrochemical-plant-operations/SafetyConcernFlag)
+    (:foreign-key :pesticide-agrochemical-plant-operations/batchId))
+
+  (relation :pesticide-agrochemical-plant-operations/batchFulfillsShipment
+    (:from :pesticide-agrochemical-plant-operations/FormulationBatch)
+    (:to :pesticide-agrochemical-plant-operations/ShipmentOrder)
+    (:foreign-key :pesticide-agrochemical-plant-operations/batchId))
+
+  (relation :pesticide-agrochemical-plant-operations/equipmentScheduledOnLine
+    (:from :pesticide-agrochemical-plant-operations/MixingEquipment)
+    (:to :pesticide-agrochemical-plant-operations/PackagingLineSchedule)
+    (:foreign-key :pesticide-agrochemical-plant-operations/equipmentId))
+
+  (relation :pesticide-agrochemical-plant-operations/concernAuditedInLedger
+    (:from :pesticide-agrochemical-plant-operations/SafetyConcernFlag)
+    (:to :pesticide-agrochemical-plant-operations/AuditLedgerEntry)
+    (:foreign-key :pesticide-agrochemical-plant-operations/concernId))
+
+  (action :pesticide-agrochemical-plant-operations/approve-formulation-batch
+    (:target :pesticide-agrochemical-plant-operations/FormulationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-approved action that marks a formulation batch as approved for downstream packaging and shipment, recording the decision in the audit ledger."))
+
+  (action :pesticide-agrochemical-plant-operations/flag-safety-concern
+    (:target :pesticide-agrochemical-plant-operations/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises a new safety concern flag against a batch or equipment, categorizing it by severity and safety dimension (worker, consumer, or environmental)."))
+
+  (action :pesticide-agrochemical-plant-operations/schedule-packaging-maintenance
+    (:target :pesticide-agrochemical-plant-operations/PackagingLineSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a maintenance schedule entry for a filling/packaging line, setting the scheduled maintenance date and updating the maintenance-due status."))
+
+  (action :pesticide-agrochemical-plant-operations/dispatch-shipment-order
+    (:target :pesticide-agrochemical-plant-operations/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a shipment order as dispatched, recording the dispatch timestamp and carrier assignment in the audit ledger."))
+
+  (action :pesticide-agrochemical-plant-operations/calibrate-mixing-equipment
+    (:target :pesticide-agrochemical-plant-operations/MixingEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a calibration event for a mixing equipment unit, updating the last calibration date and resetting the operational status."))
+
+)
