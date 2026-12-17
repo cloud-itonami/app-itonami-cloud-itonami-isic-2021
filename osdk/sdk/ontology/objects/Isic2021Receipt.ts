@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MixingEquipment } from './MixingEquipment.js';
+import type { Isic2021SchemeEntry } from './Isic2021SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PackagingLineSchedule {
+export namespace Isic2021Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMaintenanceDue'
-    | 'lastOperationalDate'
-    | 'lineIdentifier'
-    | 'scheduledMaintenanceDate'
-    | 'scheduleId'
-    | 'throughputUnitsPerHour'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly equipmentRecord: $SingleLinkAccessor<MixingEquipment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2021SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace PackagingLineSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace PackagingLineSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMaintenanceDue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMaintenanceDue: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastOperationalDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastOperationalDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LineIdentifier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineIdentifier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledMaintenanceDate'
+     *   display name: 'RootCid'
      */
-    readonly scheduledMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputUnitsPerHour'
+     *   display name: 'StorageBackend'
      */
-    readonly throughputUnitsPerHour: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PackagingLineSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PackagingLineSchedule, PackagingLineSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2021Receipt, Isic2021Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingLineSchedule.Props = keyof PackagingLineSchedule.Props,
-  > = $Osdk.Instance<PackagingLineSchedule, OPTIONS, K>;
+    K extends keyof Isic2021Receipt.Props = keyof Isic2021Receipt.Props,
+  > = $Osdk.Instance<Isic2021Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PackagingLineSchedule.Props = keyof PackagingLineSchedule.Props,
+    K extends keyof Isic2021Receipt.Props = keyof Isic2021Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PackagingLineSchedule extends $ObjectTypeDefinition {
+export interface Isic2021Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PackagingLineSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic2021Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PackagingLineSchedule.ObjectSet;
-    props: PackagingLineSchedule.Props;
-    linksType: PackagingLineSchedule.Links;
-    strictProps: PackagingLineSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'PackagingLineSchedule';
-    description: 'A maintenance and scheduling record for filling and packaging lines used in the agrochemical product pipeline.';
-    displayName: 'Packaging Line Schedule';
+    objectSet: Isic2021Receipt.ObjectSet;
+    props: Isic2021Receipt.Props;
+    linksType: Isic2021Receipt.Links;
+    strictProps: Isic2021Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2021Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2021.';
+    displayName: 'ISIC-2021 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PackagingLineSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      equipmentRecord: $ObjectMetadata.Link<MixingEquipment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2021SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface PackagingLineSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface PackagingLineSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMaintenanceDue'
+       *   display name: 'OntologyVerificationState'
        */
-      isMaintenanceDue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastOperationalDate'
+       *   display name: 'ReceiptId'
        */
-      lastOperationalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineIdentifier'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledMaintenanceDate'
+       *   display name: 'RootCid'
        */
-      scheduledMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'SchemeEntryId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputUnitsPerHour'
+       *   display name: 'StorageBackend'
        */
-      throughputUnitsPerHour: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PackagingLineSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PackagingLineSchedule';
+    rid: 'ri.Isic2021Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PackagingLineSchedule = {
+export const Isic2021Receipt = {
   type: 'object',
-  apiName: 'PackagingLineSchedule',
+  apiName: 'Isic2021Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PackagingLineSchedule',
+    rid: 'ri.Isic2021Receipt',
   },
-} satisfies PackagingLineSchedule & { internalDoNotUseMetadata: { rid: string } } as PackagingLineSchedule;
+} satisfies Isic2021Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2021Receipt;

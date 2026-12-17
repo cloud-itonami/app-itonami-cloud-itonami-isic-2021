@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveFormulationBatch {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeIngredientConcentration: {
-      displayName: 'ActiveIngredientConcentration';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace approveFormulationBatch {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +53,35 @@ export namespace approveFormulationBatch {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    productionDate: {
-      displayName: 'ProductionDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    productType: {
-      displayName: 'ProductType';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalWeightKg: {
-      displayName: 'TotalWeightKg';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,16 @@ export namespace approveFormulationBatch {
   };
 
   /**
-   * Governor-approved action that marks a formulation batch as approved for downstream packaging and shipment, recording the decision in the audit ledger.
+   * Record a verified crosswalk edge from ISIC-2021.
    */
   export interface Params {
-    readonly activeIngredientConcentration: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +115,15 @@ export namespace approveFormulationBatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly productionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace approveFormulationBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Governor-approved action that marks a formulation batch as approved for downstream packaging and shipment, recording the decision in the audit ledger.
+     * Record a verified crosswalk edge from ISIC-2021.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveFormulationBatch.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveFormulationBatch.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Governor-approved action that marks a formulation batch as approved for downstream packaging and shipment, recording the decision in the audit ledger.
+ * Record a verified crosswalk edge from ISIC-2021.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} activeIngredientConcentration
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [productionDate]
- * @param {ActionParam.PrimitiveType<"string">} productType
- * @param {ActionParam.PrimitiveType<"double">} totalWeightKg
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveFormulationBatch extends ActionDefinition<approveFormulationBatch.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveFormulationBatch';
-    description: 'Governor-approved action that marks a formulation batch as approved for downstream packaging and shipment, recording the decision in the audit ledger.';
-    displayName: 'Approve Formulation Batch';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-2021.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      FormulationBatch: {
+      Isic2021CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveFormulationBatch.ParamsDefinition;
-    rid: 'ri.action.approve-formulation-batch';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-formulation-batch';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: approveFormulationBatch.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'approveFormulationBatch';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'approve-formulation-batch';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveFormulationBatch: approveFormulationBatch = {
-  apiName: 'approveFormulationBatch',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'approve-formulation-batch',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

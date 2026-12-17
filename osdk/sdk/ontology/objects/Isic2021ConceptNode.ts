@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FormulationBatch } from './FormulationBatch.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic2021SchemeEntry } from './Isic2021SchemeEntry.js';
+import type { Isic2021CrosswalkEdge } from './Isic2021CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyConcernFlag {
+export namespace Isic2021ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'concernCategory'
-    | 'concernId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'raisedAt'
-    | 'resolvedAt'
-    | 'severityLevel'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batchRecord: $SingleLinkAccessor<FormulationBatch>;
-    readonly ledgerRecords: AuditLedgerEntry.ObjectSet;
+    readonly crosswalkEdges: Isic2021CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2021SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'ClassificationCode'
      */
-    readonly concernId: $PropType['string'];
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +91,33 @@ export namespace SafetyConcernFlag {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RaisedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly raisedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace SafetyConcernFlag {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyConcernFlag, SafetyConcernFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2021ConceptNode, Isic2021ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcernFlag.Props = keyof SafetyConcernFlag.Props,
-  > = $Osdk.Instance<SafetyConcernFlag, OPTIONS, K>;
+    K extends keyof Isic2021ConceptNode.Props = keyof Isic2021ConceptNode.Props,
+  > = $Osdk.Instance<Isic2021ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcernFlag.Props = keyof SafetyConcernFlag.Props,
+    K extends keyof Isic2021ConceptNode.Props = keyof Isic2021ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyConcernFlag extends $ObjectTypeDefinition {
+export interface Isic2021ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyConcernFlag';
-  primaryKeyApiName: 'concernId';
+  apiName: 'Isic2021ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyConcernFlag.ObjectSet;
-    props: SafetyConcernFlag.Props;
-    linksType: SafetyConcernFlag.Links;
-    strictProps: SafetyConcernFlag.StrictProps;
-    requiredProps: 'concernId';
-    apiName: 'SafetyConcernFlag';
-    description: 'A flagged safety concern raised during plant operations, covering worker safety, consumer safety, and environmental safety dimensions.';
-    displayName: 'Safety Concern Flag';
+    objectSet: Isic2021ConceptNode.ObjectSet;
+    props: Isic2021ConceptNode.Props;
+    linksType: Isic2021ConceptNode.Links;
+    strictProps: Isic2021ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic2021ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-2021 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +169,43 @@ export interface SafetyConcernFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchRecord: $ObjectMetadata.Link<FormulationBatch, false>;
-      ledgerRecords: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic2021CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2021SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'concernId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      concernCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'ClassificationCode'
        */
-      concernId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +233,33 @@ export interface SafetyConcernFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'HierarchyDepth'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RaisedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      raisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'ParentConceptCode'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface SafetyConcernFlag extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyConcernFlag';
+    rid: 'ri.Isic2021ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'concernId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyConcernFlag = {
+export const Isic2021ConceptNode = {
   type: 'object',
-  apiName: 'SafetyConcernFlag',
+  apiName: 'Isic2021ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'concernId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyConcernFlag',
+    rid: 'ri.Isic2021ConceptNode',
   },
-} satisfies SafetyConcernFlag & { internalDoNotUseMetadata: { rid: string } } as SafetyConcernFlag;
+} satisfies Isic2021ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic2021ConceptNode;

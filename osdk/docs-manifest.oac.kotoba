@@ -1,0 +1,72 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-2021
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic2021.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2021")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 10)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 696)
+    (:md/sha256 "097e99166b6c01d5ab06e33a8c70589fb494369604c408c59336ca6e31ed3b34"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 949)
+    (:md/sha256 "0be3d1d70745aa9be23043ba06d7e0e95f23bee94035076cfa710d1e0f67d3b3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1485)
+    (:md/sha256 "061f8482f2d36bf7decdb0abf3b40f79c33be77b60632bface4b5ab117e29dcb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6927)
+    (:md/sha256 "585a1eb87434f0ecadc5077c6f64df427ddfa551e545f31780fdaae4060b0f25"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1258)
+    (:md/sha256 "ac20586c1684fab079b799b90c24c25d8b26cfac2a338c722235711c9ee3a0a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 14182)
+    (:md/sha256 "a1575e92e3751685d2f72784394375c8776bd92555b080bfde65c7a8b5683334"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 5139)
+    (:md/sha256 "f184971f0f3f22ef9e587c611dc5cee632dece943cf4ec80deaaa47a863ca9cc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1321)
+    (:md/sha256 "480e173bcbdb4d3fcc3bb4bea52a45c52380f415d7f4adca3b5a1ed7616dd02c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "hermes/profiles/physai-isic-2021/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 5937)
+    (:md/sha256 "fe5a3a918d017693924174b5f31f449b8b973a7798430e8fd4f3515ac9303a4e"))
+
+)
